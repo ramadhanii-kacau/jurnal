@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jurnal wildan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+    
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">W</div>
+                <h2>Wildan<span>Log</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#history" class="nav-item" data-tab="history">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Riwayat</span>
+                </a>
+                <a href="#calendar" class="nav-item" data-tab="calendar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span>Kalender</span>
+                </a>
+                <a href="#settings" class="nav-item" data-tab="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
+                    <span>Pengaturan</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button id="toggle-sidebar" class="btn-icon">☰</button>
+                <div class="user-profile">
+                    <span id="header-trader-name">rmdhni</span>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <section id="tab-dashboard" class="content-tab active-content">
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <p class="stat-label">Saldo Sekarang</p>
+                        <h3 class="stat-value" id="stat-current-balance">$0.00</h3>
+                    </div>
+                    <div class="stat-card glass">
+                        <p class="stat-label">Win Rate</p>
+                        <h3 class="stat-value" id="stat-winrate">0%</h3>
+                    </div>
+                    <div class="stat-card glass">
+                        <p class="stat-label">Total Trade</p>
+                        <h3 class="stat-value" id="stat-total-trades">0</h3>
+                    </div>
+                    <div class="stat-card glass">
+                        <p class="stat-label">Avg Risk Reward</p>
+                        <h3 class="stat-value" id="stat-avg-rr">1 : 0</h3>
+                    </div>
+                </div>
+
+                <div class="target-card glass row-margin">
+                    <div class="target-info">
+                        <h4>Target Profit Bulanan</h4>
+                        <span id="target-progress-text">$0 / $500</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="target-progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="charts-grid row-margin">
+                    <div class="chart-container glass">
+                        <h4>Equity Curve</h4>
+                        <div class="chart-wrapper"><canvas id="equityChart"></canvas></div>
+                    </div>
+                    <div class="chart-container glass">
+                        <h4>Win vs Lose vs BE</h4>
+                        <div class="chart-wrapper"><canvas id="ratioChart"></canvas></div>
+                    </div>
+                </div>
+
+                <div class="analysis-card glass row-margin">
+                    <h4>📊 Analisis & Rekomendasi Pintar</h4>
+                    <p id="ai-analysis-text">Memuat analisis trading Anda...</p>
+                </div>
+            </section>
+
+            <section id="tab-history" class="content-tab">
+                <div class="history-controls glass">
+                    <button class="btn btn-primary" id="btn-open-modal">+ Tambah Posisi Trade</button>
+                    <div class="filter-group">
+                        <input type="text" id="search-pair" placeholder="Cari Pair (misal: XAUUSD)">
+                        <select id="filter-status">
+                            <option value="ALL">Semua Status</option>
+                            <option value="WIN">WIN</option>
+                            <option value="LOSE">LOSE</option>
+                            <option value="BE">BE</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container glass row-margin">
+                    <table class="trade-table">
+                        <thead>
+                            <tr>
+                                <th>Waktu & Hari</th>
+                                <th>Pair</th>
+                                <th>Tipe</th>
+                                <th>R:R</th>
+                                <th>Profit/Loss</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trade-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="tab-calendar" class="content-tab">
+                <div class="calendar-container glass">
+                    <div class="calendar-header">
+                        <h3 id="calendar-month-year">Juli 2026</h3>
+                    </div>
+                    <div class="calendar-grid-header">
+                        <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+                    </div>
+                    <div class="calendar-grid" id="calendar-days"></div>
+                </div>
+            </section>
+
+            <section id="tab-settings" class="content-tab">
+                <div class="settings-grid">
+                    <div class="settings-card glass">
+                        <h4>Konfigurasi Akun & Manajemen Risiko</h4>
+                        <div class="form-group">
+                            <label>Nama Trader</label>
+                            <input type="text" id="set-trader-name">
+                        </div>
+                        <div class="form-group">
+                            <label>Saldo Awal ($)</label>
+                            <input type="number" id="set-initial-balance">
+                        </div>
+                        <div class="form-group">
+                            <label>Risiko per Trade (%)</label>
+                            <input type="number" id="set-risk-percent">
+                        </div>
+                        <div class="form-group">
+                            <label>Target Bulanan ($)</label>
+                            <input type="number" id="set-monthly-target">
+                        </div>
+                        <button class="btn btn-primary" id="btn-save-settings">Simpan Pengaturan</button>
+                    </div>
+
+                    <div class="settings-card glass">
+                        <h4>Backup & Sinkronisasi Data</h4>
+                        <p class="description">Ekspor semua jurnal Anda ke file lokal atau muat kembali dari file cadangan sebelumnya.</p>
+                        <div class="backup-actions">
+                            <button class="btn btn-secondary" id="btn-export">Export Data (JSON)</button>
+                            <label class="btn btn-secondary" style="text-align: center; cursor: pointer;">
+                                Import Data (JSON)
+                                <input type="file" id="btn-import" accept=".json" style="display:none;">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="trade-modal">
+        <div class="modal-content glass">
+            <h3>Jurnal Posisi Baru</h3>
+            <form id="trade-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tanggal</label>
+                        <input type="date" id="trade-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Jam Masuk Posisi</label>
+                        <input type="time" id="trade-time" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Aset / Pair</label>
+                        <input type="text" id="trade-pair" placeholder="e.g. XAUUSD" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipe Aksi</label>
+                        <select id="trade-type">
+                            <option value="BUY">BUY</option>
+                            <option value="SELL">SELL</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Sesi Pasar</label>
+                        <select id="trade-session">
+                            <option value="London">London</option>
+                            <option value="New York">New York</option>
+                            <option value="Asia">Asia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Target R:R (Risk Reward)</label>
+                        <input type="number" step="0.1" id="trade-rr" placeholder="2.0" value="2.0" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Status Hasil Akhir</label>
+                    <select id="trade-status" style="font-weight: bold; background: rgba(59, 130, 246, 0.2);">
+                        <option value="WIN" style="color:#10B981;">🟢 WIN</option>
+                        <option value="LOSE" style="color:#EF4444;">🔴 LOSE</option>
+                        <option value="BE" style="color:#F59E0B;">🟡 BREAK EVEN (BE)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="loss-note-container" style="display: none;">
+                    <label style="color: var(--color-lose)">Catatan Evaluasi Loss (Kenapa Gagal?)</label>
+                    <textarea id="trade-loss-note" rows="3" placeholder="Contoh: FOMO, melanggar rule, tidak sabar menunggu konfirmasi candle harian..."></textarea>
+                </div>
+
+                <div class="modal-buttons" style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 12px;">
+                    <button type="button" class="btn btn-secondary" id="btn-close-modal">Batal</button>
+                    <button type="submit" class="btn btn-primary" style="width: 150px;">Simpan Jurnal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="setting.js"></script>
+    <script src="database.js"></script>
+    <script src="storage.js"></script>
+    <script src="chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
